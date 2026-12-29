@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     rootDir: .
-    buildCommand: npm install && npm run build --workspace=backend
+   buildCommand: npm ci --include=dev && npm exec --workspace=backend -- tsc --version && npm run build --workspace=backend
     startCommand: npm run start --workspace=backend
     healthCheckPath: /api/health
     envVars:
